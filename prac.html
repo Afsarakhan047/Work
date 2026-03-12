@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice</title>
+    <style>
+        body{
+           background: linear-gradient(135deg, #07b4d3, #06e20d ,rgba(247, 5, 247, 0.61));
+            /* background-repeat:no-repeat ; */
+            /* overflow: hidden; */
+            /* margin: 0; */
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            
+        }
+
+        .cont{
+            border: 2px solid black;
+            /* height: 97vh; */
+            width: 30vw;
+            background-color: white;
+            border-radius: 20px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+
+        }
+
+        h2{
+            text-align: center;
+            font-weight: bold;
+            font-size: 25px;
+            color: #06424d;
+        }
+         .card {
+  padding: 12px;
+  border-radius: 10px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.Pass {
+  background: #e8f5e9;
+  border-left: 6px solid #2e7d32;
+}
+
+.Fail {
+  background: #fdecea;
+  border-left: 6px solid #c62828;
+}
+
+.card p {
+  margin: 3px 0;
+}
+
+    </style>
+</head>
+<body>
+    <div class="cont" id="cont"></div>
+    <script>
+    let students =[
+        {name:"Afsara Khan",marks:95},
+        {name:"Akshra Maher",marks:87},
+        {name:"Rizwana Bhati" , marks:46},
+        {name:"Alkasim",marks:65}
+    ]
+    let result=[];
+
+    let container =document.getElementById("cont");
+    let title =document.createElement("h2")
+    title.innerHTML="Student Result"
+
+    container.appendChild(title)
+        for (let i = 0; i < students.length; i++) {
+            const student = students[i];
+            let marks=student.marks;
+            let grade;
+            
+            if (marks >=95) grade ="A"
+           
+                
+            else if(marks>=78)grade="B"
+            else if(marks >=65)grade="C"
+            else grade="Fail"
+
+            let status= marks >=50 ?"Pass":"Fail";
+                
+            resultobj={
+                name:student.name,
+                marks:marks,
+                grade:grade,
+                status:status
+
+            }
+            result.push(resultobj);
+            let card=document.createElement("div")
+            card.classList.add("card")
+            if (status === "Pass") {
+                card.classList.add("Pass")
+                
+            }else{
+                card.classList.add("Fail")
+            }
+
+            card.innerHTML=`
+            <p><b>Name:</b> ${student.name} </p> 
+            <p><b>Marks:</b> ${marks} </p> 
+            <p><b>Grade:</b> ${grade} </p> 
+            <p><b>Status:</b> ${status} </p> 
+            `
+            container.appendChild(card);
+        }
+
+    console.log("Final Result:" ,result);
+
+    
+    </script>
+</body>
+</html>

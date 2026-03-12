@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title> Calculator</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      background: rgb(185, 180, 179);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .calc {
+      background-color: transparent;
+      border: 2px solid black;
+      width: 262px;
+      padding: 20px;
+      border-radius: 12px;
+      background-color: black;
+      box-shadow: 0 8px 20px  rgb(49, 90, 49);
+      text-align: center;
+      /* border-radius: 40px; */
+    }
+
+    .display {
+      width: 89%;
+      height: 49px;
+      margin-bottom: 15px;
+      padding: 10px;
+      font-size: 1.9em;
+      text-align: right;
+      padding-right: 20px;
+      background-color: #ccc;
+      /*border: 2px solid #cccccc;*/
+      border-radius: 20px;
+      overflow: hidden;
+      /* outline: none; */
+    }
+    .btn{
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+    }
+    button {
+      
+      /* width: 55px; */
+      height: 45px;
+      margin: 5px;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 40px;
+      box-shadow: 4px 4px  5px #1c4e1f;
+      background-color: #dbd7e0;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color:rgb(99, 126, 53);
+    }
+
+      .colo{
+        background: rgb(99, 126, 53);
+        box-shadow: 4px 4px 5px #443f3f;
+        
+      }
+      .colo:hover{
+        background-color: #ccc;
+      }
+      .zero{
+      grid-column: span 2;
+      }
+  </style>
+</head>
+
+<body>
+
+  <div class="calc">
+ <div class="display" id="screen"></div>
+<div class="btn">
+  <button onclick="clearAll()" class="colo">AC</button>
+  <button onclick="setOp('+/-')" class="colo">+/-</button>
+    <button onclick="setOp('%')" class="colo">%</button>
+    <button onclick="setOp('÷')" class="colo">÷</button>
+    <button onclick="addNumber(7)">7</button>
+    <button onclick="addNumber(8)">8</button>
+    <button onclick="addNumber(9)">9</button>
+  <button onclick="setOp('×')" class="colo">×</button>
+  <button onclick="addNumber(4)">4</button>
+  <button onclick="addNumber(5)">5</button>
+  <button onclick="addNumber(6)">6</button>
+  <button onclick="setOp('-')" class="colo">-</button>
+    
+  <button onclick="addNumber(1)">1</button>
+  <button onclick="addNumber(2)">2</button>
+  <button onclick="addNumber(3)">3</button>
+  <button onclick="setOp('+')" class="colo">+</button>
+  <button onclick="addNumber(0)"  class="zero">0</button>
+  <button onclick="setOp('•')" class="colo">•</button>
+  
+  <button onclick="calculate()" class="colo">=</button>
+
+  </div>
+  </div>
+  <script>
+    let firstNumber ="";
+    let secondNumber ="";
+    let operator ="";
+    let resultShow =false;
+
+    function addNumber(num){
+      if(resultShow){
+        clearAll();
+        resultShow=false;
+      }
+
+      if (operator ===""){
+        firstNumber+=num;
+        upScreen(firstNumber);
+
+      }else{
+        secondNumber+= num;
+        upScreen(firstNumber +operator+secondNumber);
+      }
+    }
+
+   function setOp(op){
+      if(firstNumber==="") 
+      return;
+     if (op === "×") op = "*";
+    if (op === "÷") op = "/";
+
+      operator =op;
+      upScreen(firstNumber +operator);
+    }
+
+    function calculate(){
+      if(firstNumber==="" || secondNumber==="" || operator==="")
+      return;
+
+      let x =Number(firstNumber);
+      let y =Number(secondNumber);
+      let results;
+
+      switch (operator) {
+        case "+":
+          results = x+y;
+          break;
+          case "-":
+            results =x-y;
+            break;
+            case "*":
+              results =x*y;
+              break;
+              case "/":
+              results =y !==0? x/y :"Error";
+              break;
+      }
+       upScreen(results);
+       firstNumber =results.toString();
+       secondNumber ="";
+       operator ="";
+       resultShow=true;
+       
+    }
+
+    function clearAll() {
+      firstNumber ="";
+      secondNumber ="";
+      operator ="";
+      upScreen("");
+    }
+
+    function upScreen(value) {
+      document.getElementById("screen")
+      .innerHTML=value;
+    }
+ </script>
+
+
+</body>
+</html>

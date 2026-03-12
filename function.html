@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Function</title>
+    <style>
+        button{
+            background-color: aqua;
+            width: 100px;
+            height: 40px;
+            font-size: 16px;
+            font-weight: bold;
+           
+
+        }
+
+        .heading{
+            background-color: red;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div id="heading"></div>
+    <button onclick="cityName('Jodhpur')">Click Me</button>
+    <script>
+        //function functionName(){
+        //code
+        //}
+
+        //call function
+        //functionName();
+        let heading =document.getElementById("heading");
+
+        function printName(){
+            heading.innerHTML="<h1>JavaScript Function</h1>";
+
+            console.log("JavaScript function");
+            
+        }
+
+        printName();
+
+        let name="";
+        function myName(name,age){//parameter
+          name ="Ameen";
+          console.log("name:",name,"age",age);
+          
+        }
+
+        myName("Ameen" ,15)
+
+        function studentDetails(name,age,city) {
+            return` Name: ${name} age: ${age} city: ${city}`;
+        }
+
+       console.log( studentDetails("Afsara",17,"Jodhpur"));
+       function cityName(city) {
+        console.log(city);
+          heading.classList.toggle("heading")
+       }
+
+     
+    </script>
+</body>
+</html>

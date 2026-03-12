@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Result Generator</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #4caf50, #a5d6a7);
+}
+
+.container {
+  width: 340px;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+h2 {
+  text-align: center;
+  margin: 0 0 10px;
+  color: #2e7d32;
+}
+
+.card {
+  padding: 12px;
+  border-radius: 10px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.pass {
+  background: #e8f5e9;
+  border-left: 6px solid #2e7d32;
+}
+
+.fail {
+  background: #fdecea;
+  border-left: 6px solid #c62828;
+}
+
+.card p {
+  margin: 3px 0;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="container"></div>
+
+<script>
+
+// Student input data
+let students = [
+  { name: "Rahul", marks: 85 },
+  { name: "Amit", marks: 42 },
+  { name: "Neha", marks: 73 },
+  { name: "Pooja", marks: 95 }
+];
+
+// Final processed array (console output)
+let resultsArray = [];
+
+let container = document.getElementById("container");
+
+// Title create
+let title = document.createElement("h2");
+title.innerText = "Student Results";
+container.appendChild(title);
+
+// Loop
+for (let i = 0; i < students.length; i++) {
+
+  let student = students[i];
+  let marks = student.marks;
+  let grade;
+
+  if (marks >= 90) grade = "A";
+  else if (marks >= 75) grade = "B";
+  else if (marks >= 60) grade = "C";
+  else grade = "Fail";
+
+  let status = marks >= 50 ? "Pass" : "Fail";
+
+  // Save result object in array
+  let resultObj = {
+    name: student.name,
+    marks: marks,
+    grade: grade,
+    status: status
+  };
+
+  resultsArray.push(resultObj);
+
+  // Card create
+  let card = document.createElement("div");
+  card.classList.add("card");
+
+  if (status === "Pass") {
+    card.classList.add("pass");
+  } else {
+    card.classList.add("fail");
+  }
+
+  card.innerHTML = `
+    <p><strong>Name:</strong> ${student.name}</p>
+    <p><strong>Marks:</strong> ${marks}</p>
+    <p><strong>Grade:</strong> ${grade}</p>
+    <p><strong>Status:</strong> ${status}</p>
+  `;
+
+  container.appendChild(card);
+}
+
+// Console array output
+console.log("Final Result Array:", resultsArray);
+
+</script>
+
+</body>
+</html>

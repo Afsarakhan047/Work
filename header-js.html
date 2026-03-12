@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Header</title>
+    <style>
+     @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    min-height: 200vh;
+    background: linear-gradient(135deg, #1e3a8a, #9333ea);
+}
+
+
+header{
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 40px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.3);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+    transition: all 0.4s ease;
+}
+
+
+header.active{
+    top: 10px;
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(25px);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+}
+
+
+header h1{
+    font-size: 26px;
+    font-weight: 600;
+    color: #ffffff;
+    transition: all 0.4s ease;
+}
+
+header.active h1{
+    font-size: 18px;
+}
+
+
+.linka a{
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #ffffff;
+    position: relative;
+    transition: 0.3s;
+}
+
+.linka a::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0%;
+    height: 2px;
+    background: #ffffff;
+    transition: 0.3s;
+}
+
+.linka a:hover::after{
+    width: 100%;
+}
+
+.linka a:hover{
+    opacity: 0.7;
+}    
+ </style>
+</head>
+<body>
+    <script>
+     let header=document.createElement('header');
+
+     let logo =document.createElement('h1')
+     logo.textContent="Afsara Khan"
+     header.appendChild(logo)
+
+     let links=document.createElement('div')
+     links.classList.add('linka')
+     header.appendChild(links)
+
+     let link=[
+        {name:"Home",url:"https://web.whatsapp.com/"},
+        {name:"About",url:"https://in.pinterest.com/"},
+        {name:"Service",url:"https://www.instagram.com/"},
+        {name:"Contact",url:"https://nitishkumar.info/"}
+
+     ]
+
+     link.forEach( items=>{
+        let a=document.createElement('a')
+        a.textContent=items.name;
+        a.href =items.url;
+        links.appendChild(a)
+     })
+
+
+     document.body.appendChild(header)
+    </script>
+</body>
+</html>

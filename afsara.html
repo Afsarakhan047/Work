@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Afsara </title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#3a0ca3,#f72585);
+    padding:20px;
+}
+
+.count{
+    width:100%;
+    max-width:850px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(18px);
+    padding:40px;
+    border-radius:20px;
+    color:white;
+    box-shadow:0 20px 50px rgba(0,0,0,0.4);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:10px;
+}
+
+.total{
+    text-align:center;
+    font-size:22px;
+    margin-bottom:30px;
+    font-weight:600;
+}
+
+.from{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    margin-bottom:25px;
+}
+
+.from input,
+.from select{
+    flex:1 1 200px;
+    background:transparent;
+    border:none;
+    border-bottom:2px solid rgba(255,255,255,0.7);
+    padding:8px 5px;
+    color:white;
+    outline:none;
+    transition:0.3s;
+}
+
+.from input:focus,
+.from select:focus{
+    border-bottom:2px solid #00f5d4;
+}
+
+.from input::placeholder{
+    color:rgba(255,255,255,0.6);
+}
+
+.from select option{
+    color:black;
+}
+
+.from button{
+    padding:10px 25px;
+    border:none;
+    border-radius:25px;
+    background:#00f5d4;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.from button:hover{
+    background:rgba(255,255,255,0.6);
+}
+
+.filter-btn{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:25px;
+}
+
+.filter-btn button{
+    padding:8px 15px;
+    border:none;
+    background:rgba(255,255,255,0.2);
+    color:white;
+    cursor:pointer;
+    font-size:13px;
+    transition:0.3s;
+    border-radius:20px;
+}
+
+.filter-btn button:hover{
+    background:#00f5d4;
+    color:black;
+}
+
+.expense{
+    padding:15px;
+    border-radius:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:12px;
+    background:rgba(255,255,255,0.12);
+    transition:0.3s;
+}
+
+.expense:hover{
+    transform:translateY(-3px);
+}
+
+.tag{
+    padding:5px 15px;
+    border-radius:15px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.food{ background:#06d6a0; }
+.travel{ background:#4cc9f0; }
+.study{ background:#ffd166; color:black; }
+.other{ background:#ef476f; }
+
+@media(max-width:600px){
+    .from{
+        flex-direction:column;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="count">
+    <h1>Student Expense Tracker</h1>
+    <div class="total">Total: ₹ <span id="tAmount">0</span></div>
+
+    <div class="from">
+        <input type="text" placeholder="Expense Title" id="title">
+        <input type="number" placeholder="Amount" id="amount">
+        <select id="options">
+            <option value="food">Food</option>
+            <option value="travel">Travel</option>
+            <option value="study">Study</option>
+            <option value="other">Other</option>
+        </select>
+        <button onclick="add()">Add</button>
+    </div>
+
+    <div class="filter-btn">
+        <button onclick="filters('all')">All</button>
+        <button onclick="filters('food')">Food</button>
+        <button onclick="filters('travel')">Travel</button>
+        <button onclick="filters('study')">Study</button>
+        <button onclick="filters('other')">Other</button>
+        <button onclick="removeLast()">Remove Last</button>
+        <button onclick="addUrgent()">Add Urgent</button>
+    </div>
+
+    <div id="lists"></div>
+</div>
+
+<script>
+const expenses = [];
+
+// Add Expense
+function add(){
+    const titleInput = document.getElementById("title");
+    const amountInput = document.getElementById("amount");
+    const optionsSelect = document.getElementById("options");
+
+    const title = titleInput.value.trim();
+    const amount = amountInput.value;
+    const options = optionsSelect.value;
+
+    if(title === "" || amount === ""){
+        alert("All fields required");
+        return;
+    }
+
+    if(Number(amount) < 0){
+        alert("Amount cannot be negative");
+        return;
+    }
+
+    const expenseObject = {
+        title,
+        amount: Number(amount),
+        options
+    };
+
+    expenses.push(expenseObject);
+
+    titleInput.value = "";
+    amountInput.value = "";
+
+    displayExpenses(expenses);
+}
+
+// Display Expenses
+function displayExpenses(data){
+    const list = document.getElementById("lists");
+    list.innerHTML = "";
+
+    data.forEach(item => {
+        const card = document.createElement("div");
+        card.classList.add("expense");
+
+        const titleDiv = document.createElement("div");
+        titleDiv.innerHTML = `${item.title} - ₹${item.amount}`;
+
+        const tag = document.createElement("div");
+        tag.classList.add("tag", item.options);
+        tag.innerText = item.options.toUpperCase();
+
+        card.appendChild(titleDiv);
+        card.appendChild(tag);
+        list.appendChild(card);
+    });
+
+    calculateTotal();
+}
+
+// Calculate Total
+function calculateTotal(){
+    const total = expenses.reduce((sum, item) => sum + item.amount, 0);
+    document.getElementById("tAmount").innerText = total;
+}
+
+// Filter Function
+function filters(option){
+    if(option === "all"){
+        displayExpenses(expenses);
+        return;
+    }
+
+    const filtered = expenses.filter(item => item.options === option);
+    displayExpenses(filtered);
+}
+
+// Remove Last
+function removeLast(){
+    expenses.pop();
+    displayExpenses(expenses);
+}
+
+// Add Urgent
+function addUrgent(){
+    const urgent = {
+        title: "Urgent Expense",
+        amount: 500,
+        options: "other"
+    };
+
+    expenses.unshift(urgent);
+    displayExpenses(expenses);
+}
+</script>
+
+</body>
+</html>

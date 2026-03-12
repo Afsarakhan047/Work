@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Output Java Script</title>
+</head>
+<body>
+    <h1 id="heading"></h1>
+    <h4>Result is: <span id="result"></span></h4>
+
+    <script>
+        let a=10;
+        let b=20;
+
+        const title =document.getElementById("heading");
+
+        const Output =document.getElementById("result");
+
+        console.log(title);
+
+        title.innerText="Output using Java Script";
+        Output.innerText="a+b="+(a+b);
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Element Using JavaScript</title>
+    <style>
+        .box{
+            border: 2px solid purple;
+            padding: 20px;
+            background-color: aqua;
+            margin-bottom: 30px;
+
+        }
+        .container{
+            height: 100px;
+            background-color: brown;
+            
+
+        }
+        p{
+            background-color: saddlebrown;
+            padding: 20px;
+     
+            color: white;
+           
+        }
+        header{
+            background-color: salmon;
+           font-weight: bold;
+           text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header id="header">Header</header>
+    <script>
+        const header =document.getElementById("header")
+        //create element
+        const heading =document.createElement('div');
+        const box =document.createElement('div');
+        const para=document.createElement('p');
+        // heading.textContent="Create Element Using JavaScript";
+        heading.innerHTML="<h1>Create Element Using JavaScript</h1>";
+        //heading.className="box";
+        //heading.className="box1";
+
+        heading.classList.add("box")
+
+        box.classList.add("container");
+
+        para.textContent="Paragraph Text";
+
+        //append elements
+        document.body.appendChild(heading)
+        document.body.appendChild(box);
+        box.appendChild(para);
+        header.appendChild(para);
+
+    </script>
+</body>
+</html>

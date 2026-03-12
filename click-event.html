@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Click Event</title>
+    <style>
+        body{
+            background-color: salmon;
+        }
+        
+        button{
+            background-color: pink;
+            border: none;
+            height: 40px;
+            font-weight: bold;
+            font-family: 'Courier New', Courier, monospace;
+            box-shadow: 0 0 30px slategray;
+            margin-left:590px;
+           margin-top: 100px; 
+        }
+
+        p{
+            /* background-color: aqua; */
+            text-align: center;
+            font-size: 19px;
+            text-shadow: 20px 20px 40px slateblue;
+            /* width: 20px; */
+        }
+    </style>
+</head>
+<body>
+    <!-- <h1>JavaScript Click Event</h1> -->
+    <button id="click">Lovely couple❤️🎀</button>
+  <p id="btntext"></p>
+
+    <script>
+        const btnclick=document.getElementById('click');
+        const btntext=document.getElementById('btntext');
+
+        function clickMe(){
+            btntext.textContent="Button Clicked";
+        }
+        // btnclick.addEventListener("click" ,clickMe);
+        btnclick.addEventListener("click" ,function(){
+            btntext.innerText="Afsara Khan ❤️ Raja Khan";
+        });
+
+    </script>
+</body>
+</html>

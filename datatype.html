@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Type</title>
+    <script>
+       // Primitive Data  Type
+        //Number
+        let age = 45; //number
+        let price = 100.50; //number
+        let rollNumber =  1123454; //number
+        let phone = "12313256"; // Not a number
+
+        //string
+        let username = "tayyab"; //string
+        let password = 'mariya'; //string
+        let firstName = "Afsara";
+        let lastName = 'Khan';
+
+        console.log(`Hello, ${firstName} ${lastName}`); //Template literal
+        // console.log(`Hi, ${firstName} ${lastName}`);
+
+        //boolean
+        // क्या आप लोग इन हैं ? Yes/No 
+        let isLoggedIn = true;  //boolean
+        isLoggedIn = false;
+        // console.log(isLoggedIn);
+        
+        //undefined
+        let a;
+
+        //Null type object
+        let b = null; //object
+
+        //bigInt
+        let key = 1234567897894546452121n;
+
+        //symbol
+        let id1 = Symbol("khan");  //symbol return unique value
+
+        let id2 = Symbol("khan");
+
+        // console.log(id1===id2);
+
+        
+        // console.log(typeof id1 );
+
+        // Non Primitive Data Type (Reference Data Type)
+
+        //object
+        let studentDetail = {
+            name: "Afsara",
+            class: "11th",
+            isStudent: true,
+            rollNumber: 10,
+        } //typeof object
+
+        console.log("Object Data is: ", studentDetail.name);
+        
+        //array
+        let fruits = ["Mango", "Banana", "Orange"];
+        let classes = [1, 2, 3, 4, 5];
+
+        console.log("Array Data is: ", fruits[0]);
+        console.log("Array Data is: ", fruits[1]);
+        console.log("Array Data is: ", fruits[2]);
+        console.log("Array Data is: ", classes[1]); //output 3
+        // console.log(typeof fruits);
+
+        //function
+        function functionName() {
+            return "Function Type is object";
+        }
+
+        // functionName();
+        console.log(functionName());
+        
+        console.log(typeof functionName());
+        
+
+        let varName = "value";
+        
+        
+        
+    </script>
+</head>
+<body>
+    <h1>JavaScript Data Types</h1>
+
+    <dl>
+        <dt>1-Primitive data Types</dt>
+        <dd><b>Main 7 Type-</b> Number,string,Boolean,undefined,null,bigInt,and symbol</dd>
+        <dt>2-Non-primitive(Reference) data types </dt>
+        <dd>Object-Array,object,Function</dd>
+    </dl>
+</body>
+</html>

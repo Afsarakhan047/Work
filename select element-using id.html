@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Element Using ID</title>
+</head>
+<body>
+    <h1 id="main-heading">DOM Munipulation</h1>
+    <div>Name:<span id="st-name">Afsara</span></div>
+    <script>
+        //DOM Manipulation
+        // document.getElementById();//select element
+        const heading=document.getElementById("main-heading");
+        const stName=document.getElementById("st-name");
+        // console.log(stName ,heading);
+        //innerHTML
+        stName.innerHTML="<b>Tayyab</b>";
+        console.log("Using innerHTML",heading.innerHTML);
+
+        //innertext
+          stName.innerText = "Afsara";
+        console.log("Using innerText", stName.innerText); //does not show hidden fields
+        
+
+        //textContent
+        stName.textContent = "Rizwana";
+        console.log("Using textContent ", stName.textContent);
+        
+        
+    </script>
+</body>
+</html>
